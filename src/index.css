@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+/* =========================================
+   THEME CONFIGURATION (Tailwind v4 Syntax)
+   ========================================= */
+@theme {
+  /* FONTS */
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+
+  /* COLOR PALETTE: Soft Indigo & Pastel Purple */
+  /* Primary (Soft Indigo/Blue) */
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+
+  /* Accent (Pastel Purple) */
+  --color-accent-50: #f3e8ff;
+  --color-accent-100: #ede9fe;
+  --color-accent-500: #8b5cf6;
+
+  /* Surface & Text (Slate Gray) */
+  --color-surface-50: #f8fafc;
+  --color-surface-100: #f1f5f9;
+  --color-surface-200: #e2e8f0;
+  --color-surface-800: #1e293b;
+  --color-surface-900: #0f172a;
+
+  /* Utility Colors (Mapping to standard text colors) */
+  --color-text-main: #334155;
+  --color-text-muted: #64748b;
+  --color-text-light: #94a3b8;
+
+  /* CUSTOM SHADOWS (Defined as variables to use later) */
+  --shadow-soft: 0 4px 20px -2px rgba(99, 102, 241, 0.08);
+  --shadow-glow: 0 0 15px rgba(99, 102, 241, 0.15);
+  --shadow-card: 0 2px 10px 0 rgba(0, 0, 0, 0.03);
+
+  /* Border Radius */
+  --radius-3xl: 1.5rem;
+}
+
+/* =========================================
+   CUSTOM UTILITIES (@utility)
+   ========================================= */
+
+/* Glassmorphism Effect */
+@utility glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Glassmorphism Dark (for specific modals/overlays) */
+@utility glass-dark {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Applying animations to specific classes for easier usage */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Global Body Styles */
+/* body {
+  background-color: theme('colors.surface.50');
+  color: theme('colors.text.main');
+} */
